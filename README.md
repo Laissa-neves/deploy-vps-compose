@@ -87,6 +87,18 @@ POSTGRES_PASSWORD=uma-senha-forte
 
 O domínio precisa apontar para o IP da VPS antes do primeiro deploy, para o Caddy conseguir emitir o certificado.
 
+Sem domínio próprio, dá para usar um gratuito: um subdomínio do [DuckDNS](https://www.duckdns.org) apontado para o IP, ou um endereço do [sslip.io](https://sslip.io), que já resolve para o IP escrito nele (por exemplo `app.203-0-113-10.sslip.io`).
+
+### Acesso à imagem
+
+A imagem publicada no GHCR nasce privada, então a VPS precisa de login para baixá-la. Crie no GitHub um token clássico só com o escopo `read:packages` e, na VPS, como usuário `deploy`:
+
+```bash
+echo SEU_TOKEN | docker login ghcr.io -u SEU_USUARIO --password-stdin
+```
+
+O login fica salvo e só precisa ser feito uma vez. A outra opção é tornar o pacote público na página dele no GitHub.
+
 ## Deploy
 
 O workflow `Deploy` roda ao criar uma tag `v*` ou manualmente pela aba Actions. Ele:
