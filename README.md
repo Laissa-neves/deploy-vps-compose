@@ -57,6 +57,10 @@ npm run dev        # API
 npm run scheduler  # rotinas, em outro terminal
 ```
 
+### Postman
+
+A coleção em `postman/deploy-vps-compose.postman_collection.json` traz as quatro rotas. A variável `baseUrl` vem como `https://localhost`; com o certificado local do Caddy, desligue a verificação de SSL nas configurações do Postman. Rodando sem Docker, troque para `http://localhost:3000`.
+
 ## Migrations
 
 Os arquivos em `migrations/` rodam em ordem alfabética, cada um dentro de uma transação. O que já foi aplicado fica na tabela `schema_migrations`, com o hash do arquivo.
