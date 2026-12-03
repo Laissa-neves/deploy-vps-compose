@@ -91,13 +91,15 @@ Sem domínio próprio, dá para usar um gratuito: um subdomínio do [DuckDNS](ht
 
 ### Acesso à imagem
 
-A imagem publicada no GHCR nasce privada, então a VPS precisa de login para baixá-la. Crie no GitHub um token clássico só com o escopo `read:packages` e, na VPS, como usuário `deploy`:
+A imagem publicada no GHCR nasce privada. Durante o deploy, o workflow faz o login na VPS com o token temporário da própria execução, baixa a imagem e encerra a sessão, então não é preciso configurar nada.
+
+Para baixar a imagem na mão, fora do deploy, crie no GitHub um token clássico só com o escopo `read:packages` e, na VPS, como usuário `deploy`:
 
 ```bash
 echo SEU_TOKEN | docker login ghcr.io -u SEU_USUARIO --password-stdin
 ```
 
-O login fica salvo e só precisa ser feito uma vez. A outra opção é tornar o pacote público na página dele no GitHub.
+A outra opção é tornar o pacote público na página dele no GitHub.
 
 ## Deploy
 
